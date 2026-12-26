@@ -1,0 +1,120 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zonio – geofence-basert timeføring og automatisk timeregnskap</title><meta name="description" content="Zonio er geofence-basert timeføring: timene føres automatisk når du kommer og går fra jobb. Timeføring med GPS, fleksitid og overtid. Gratis for iPhone og Android."><link rel="canonical" href="https://hlundstad.github.io/zonio/"><link rel="alternate" hreflang="no" href="https://hlundstad.github.io/zonio/"><link rel="alternate" hreflang="en" href="https://hlundstad.github.io/zonio/en/"><link rel="alternate" hreflang="x-default" href="https://hlundstad.github.io/zonio/"><meta name="apple-itunes-app" content="app-id=6817897919"><meta property="og:type" content="website"><meta property="og:site_name" content="Zonio"><meta property="og:title" content="Zonio – geofence-basert timeføring og automatisk timeregnskap"><meta property="og:description" content="Zonio er geofence-basert timeføring: timene føres automatisk når du kommer og går fra jobb. Timeføring med GPS, fleksitid og overtid. Gratis for iPhone og Android."><meta property="og:url" content="https://hlundstad.github.io/zonio/"><meta property="og:image" content="https://hlundstad.github.io/zonio/og.png"><meta property="og:locale" content="nb_NO"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zonio – geofence-basert timeføring og automatisk timeregnskap"><meta name="twitter:description" content="Zonio er geofence-basert timeføring: timene føres automatisk når du kommer og går fra jobb. Timeføring med GPS, fleksitid og overtid. Gratis for iPhone og Android."><meta name="twitter:image" content="https://hlundstad.github.io/zonio/og.png"><link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Zonio", "alternateName": "Zonio – timeføring", "description": "Zonio er geofence-basert timeføring: timene føres automatisk når du kommer og går fra jobb. Timeføring med GPS, fleksitid og overtid. Gratis for iPhone og Android.", "applicationCategory": "BusinessApplication", "operatingSystem": "iOS, Android", "inLanguage": "nb", "url": "https://hlundstad.github.io/zonio/", "image": "https://hlundstad.github.io/zonio/ikon.png", "downloadUrl": "https://apps.apple.com/app/id6817897919", "installUrl": "https://apps.apple.com/app/id6817897919", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}, "author": {"@type": "Person", "name": "Hege Lundstad"}}</script><style>
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF6,#0E1715);--ink:light-dark(#10302A,#E4EFEB);--dim:light-dark(#4F6661,#9DB3AD);--mint:light-dark(#CDEFE0,#123A2F);--kort:light-dark(#FFFFFF,#16231F);--strek:light-dark(#E3E8E2,#25352F);--gronn:light-dark(#128A66,#4FD1A5);--dyp:#0C3B2E;--rod:light-dark(#C0432F,#F08A74)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--gronn)}
+.inn{max-width:1120px;margin:0 auto;padding-inline:20px}
+.topp{background:var(--mint)}
+.topp nav{display:flex;align-items:center;gap:18px;padding:14px 0;font-size:15px}
+.topp nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.topp nav .merke{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;margin-right:auto}
+.topp nav .merke img{border-radius:9px}
+.topp nav .sprak{font-weight:500;opacity:.8}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:36px 0 0}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
+.lead{font-size:clamp(18px,2.1vw,21px);max-width:34em;margin:0 0 26px}
+.knapper{display:flex;flex-wrap:wrap;gap:12px}
+.knapp{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--dyp);color:#fff!important}
+.knapp.lys{background:transparent;color:var(--ink)!important;box-shadow:inset 0 0 0 2px var(--ink)}
+.knapp svg{width:20px;height:20px;fill:currentColor}
+.fakta{font-size:15px;color:var(--dim);margin:16px 0 0}
+.hero figure{margin:0;align-self:end;text-align:center}
+.hero figure img{width:min(100%,380px);height:auto;display:block;margin:0 auto;border-radius:28px 28px 0 0;box-shadow:0 -8px 40px rgba(12,59,46,.18)}
+section{padding:72px 0 0}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;letter-spacing:-.01em;margin:0 0 14px;font-weight:800}
+.ingress{color:var(--dim);max-width:38em;margin:0 0 28px}
+.dag{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dag li{background:var(--kort);border:1px solid var(--strek);border-radius:18px;padding:18px}
+.dag b{display:block;font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.dag span{display:block;color:var(--dim);font-size:15px;margin-top:4px}
+.dag .sum b{color:var(--gronn)}
+.rad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:48px}
+.rad:nth-of-type(even) figure{order:-1}
+.rad figure{margin:0;text-align:center}
+.rad figure img{width:min(100%,290px);height:auto;border-radius:24px;box-shadow:0 10px 36px rgba(12,59,46,.16)}
+.rad h3{font-size:clamp(24px,2.8vw,30px);line-height:1.15;margin:0 0 12px}
+.rad p{margin:0 0 10px;max-width:30em}
+.mer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mer figure{margin:0}
+.mer img{width:100%;height:auto;border-radius:16px;box-shadow:0 6px 20px rgba(12,59,46,.12)}
+.mer figcaption{font-size:15px;color:var(--dim);margin-top:8px}
+.mer figcaption b{color:var(--ink);display:block}
+.mork{background:var(--dyp);color:#E6F4EE;margin-top:80px;padding:64px 0}
+.mork h2{color:#fff}
+.mork .to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.mork p{margin:0 0 12px;max-width:40em}
+.mork .hilsen{border-left:3px solid #4FD1A5;padding-left:20px}
+.mork a{color:#7FE3C0}
+.kort{background:var(--kort);border:1px solid var(--strek);border-radius:18px;padding:20px 22px}
+ol{padding-left:22px;margin:12px 0}li{margin:4px 0}
+.liten{font-size:15px;color:var(--dim)}
+details{background:var(--kort);border:1px solid var(--strek);border-radius:16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:16px 20px;min-height:44px;list-style-position:inside}
+details p{margin:0;padding:0 20px 18px}
+.to2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+footer{padding:56px 0 40px;color:var(--dim);font-size:15px}
+footer .inn{display:flex;flex-wrap:wrap;gap:18px;border-top:1px solid var(--strek);padding-top:22px}
+footer a{color:var(--dim)}
+:focus-visible{outline:3px solid var(--gronn);outline-offset:3px}
+@media(max-width:820px){.hero,.rad,.mork .to,.to2{grid-template-columns:minmax(0,1fr);gap:28px}.rad:nth-of-type(even) figure{order:0}.dag,.mer{grid-template-columns:repeat(2,minmax(0,1fr))}.topp nav .valg{display:none}.hero{padding-top:20px}}
+.hero{display:block;text-align:center;padding:28px 0 28px}.hero .lead{margin-inline:auto}.knapper{justify-content:center}
+.rekke{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1120px;margin:0 auto;padding:8px 20px 0;scroll-padding-inline:20px;scrollbar-width:thin}
+.rekke img{flex:none;height:min(62vh,520px);aspect-ratio:440/956;width:auto;scroll-snap-align:start;border-radius:22px 22px 0 0;box-shadow:0 -6px 28px rgba(12,59,46,.18)}
+.tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px}.tre h3{font-size:20px;line-height:1.25;margin:0 0 8px}.tre p{margin:0;color:var(--dim)}
+@media(max-width:820px){.tre{grid-template-columns:minmax(0,1fr)}.rekke img{height:min(58vh,440px)}}
+.navn{font-weight:500;font-size:14px;color:var(--dim)}
+@media(max-width:400px){.navn{display:none}}
+</style></head><body>
+<header class="topp"><div class="inn"><nav><a class="merke" href="index.html"><img src="ikon.png" alt="Zonio – ikon for timeføringsappen" width="36" height="36">Zonio <span class="navn">(Zone In Out)</span></a><a class="valg" href="#android">Android</a><a class="valg" href="#sporsmal">Spørsmål</a><a class="valg" href="personvern.html">Personvern</a><a class="sprak" href="en/index.html" hreflang="en" lang="en">English</a></nav>
+<div class="hero"><div>
+<h1>Geofence-basert timeføring.</h1>
+<p class="lead">Du legger en usynlig sone rundt jobben, en geofence. Kom inn i sonen, og klokken går. Gå ut, og klokken stopper. Zonio passer på timene for deg, så du slipper å huske å starte og stoppe tiden selv, og alt blir værende på din egen telefon.</p>
+<div class="knapper"><a class="knapp" href="https://apps.apple.com/app/id6817897919"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Last ned i App Store</a><a class="knapp lys" href="#android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1a.4.4 0 00-.7-.4l-1.8 3.1A11 11 0 0012 8a11 11 0 00-4.9 1.1L5.3 6a.4.4 0 10-.7.4l1.8 3.1A9.9 9.9 0 002 17h20a9.9 9.9 0 00-4.4-7.5zM7 14.3a1 1 0 110-2 1 1 0 010 2zm10 0a1 1 0 110-2 1 1 0 010 2z"/></svg>Last ned for Android</a></div>
+<p class="fakta">Gratis · ingen reklame · ingen konto · iPhone og Android</p>
+</div></div></div><div class="rekke" tabindex="0" aria-label="Skjermbilder av Zonio"><img src="skjermbilder/kom-og-ga-no.jpg" alt="Zonio-appen starter timeføringen automatisk når du kommer på jobb"  width="440" height="956"><img src="skjermbilder/tidslinje-no.jpg" alt="Tidslinje med dagens timer, notater og hver økt"  width="440" height="956"><img src="skjermbilder/regnskap-no.jpg" alt="Automatisk timeregnskap med dagmål, lunsj, ferie og avvik per dag, uke og måned"  width="440" height="956"><img src="skjermbilder/laseskjerm-no.jpg" alt="Pågående arbeidstid på låseskjermen og i Dynamic Island" loading="lazy" width="440" height="956"><img src="skjermbilder/nytt-sted-no.jpg" alt="Legge til et jobbsted med posisjon og radius for geofencing" loading="lazy" width="440" height="956"><img src="skjermbilder/bare-tid-no.jpg" alt="Bare tid: tell trening og fritid med eller uten mål" loading="lazy" width="440" height="956"><img src="skjermbilder/eksport-no.jpg" alt="Eksporter timelisten som CSV til regneark, e-post eller Filer" loading="lazy" width="440" height="956"><img src="skjermbilder/stil-no.jpg" alt="Velg stil og tema for timeføringsappen, lyst eller mørkt" loading="lazy" width="440" height="956"><img src="skjermbilder/personvern-no.jpg" alt="Timeregnskapet lagres kun på telefonen, uten konto og uten sporing" loading="lazy" width="440" height="956"></div></header>
+<main>
+<section class="inn"><h2>Automatisk timeregistrering på en vanlig dag</h2>
+<p class="ingress">Du legger inn kontoret en gang. Etter det kan du glemme appen, og telefonen ordner resten. Navnet kommer fra «Zone In Out»: tiden starter når du går inn i sonen rundt jobben, og stopper når du går ut.</p>
+<ol class="dag">
+<li><b>08:02</b><span>Du kommer til kontoret, og tiden starter av seg selv. Appen trenger ikke engang være åpen.</span></li>
+<li><b>−30 m</b><span>Lunsjen trekkes fra for deg, slik du har stilt det inn.</span></li>
+<li><b>16:10</b><span>Du går ut døra, og tiden stopper.</span></li>
+<li class="sum"><b>+8 m</b><span>Du endte på 7 t 38 m mot et mål på 7 t 30 m. De ekstra minuttene havner på fleksitiden din.</span></li>
+</ol>
+<p class="liten">Et eksempel. I appen bruker Zonio dine egne steder og mål.</p>
+</section>
+
+<section class="inn"><h2>Timeføring og fleksitid uten styr</h2><div class="tre">
+<div><h3>Du vet alltid hvor du ligger an</h3><p>Zonio regner ut hvor mye du har jobbet mot målet ditt, for dagen, uka og måneden. Ferie og sykdom er med, og du ser fleksitiden og overtiden din samlet, selv om du har flere jobber.</p></div>
+<div><h3>Se tiden uten å åpne noe</h3><p>På iPhone ser du hvor lenge du har vært på jobb rett på låseskjermen, eller i Dynamic Island.</p></div>
+<div><h3>Også for hjemmekontor</h3><p>Jobber du hjemmefra eller er på farten, starter du stoppeklokken selv. Du kan sette på en tagg og skrive et notat bare du ser, og alt havner i samme tidslinje.</p></div>
+<div><h3>Timelisten er klar når sjefen spør</h3><p>Send den som PDF til leder eller kunde, eller åpne den som CSV i Excel, Numbers eller Google Regneark.</p></div>
+<div><h3>Bare tid</h3><p>Vil du følge med på tiden du bruker på trening, hytta eller hobbyen? Det går fint, og du velger selv om du vil sette et mål.</p></div>
+<div><h3>Egne steder</h3><p>Du bestemmer selv hvor jobben er, og hvor nær du må være før tiden starter.</p></div>
+</div></section>
+
+<div class="mork"><div class="inn">
+<div><h2>Timene dine er private</h2><p>Zonio bruker ingen konto og ingen server, og har verken reklame eller sporing. Posisjonen din brukes bare inne på telefonen, for å se om du er på et av stedene dine, og den sendes ikke noe sted.</p><p>Vil du ha sikkerhetskopi, velger du selv en mappe, for eksempel i iCloud Drive. <a href="personvern.html">Les personvernerklæringen</a>.</p></div>
+</div></div>
+
+<section class="inn to2">
+<div id="android"><h2>Zonio for Android</h2>
+<div class="kort"><a class="knapp" href="Zonio.apk">Last ned for Android</a>
+<p class="liten">Android 8 eller nyere. Appen er ikke i Google Play, så den installeres direkte fra denne siden. Versjon: <span id="versjon">…</span></p>
+<ol><li>Åpne denne siden på Android-telefonen og trykk «Last ned for Android».</li>
+<li>Åpne Zonio.apk fra varselet eller fra Nedlastinger.</li>
+<li>Første gang spør telefonen om nettleseren får installere apper. Trykk Innstillinger, slå på «Tillat fra denne kilden», gå tilbake og trykk Installer.</li>
+<li>Hvis Google Play Protect advarer om en ukjent app, trykk «Flere detaljer» og «Installer likevel».</li></ol>
+<p class="liten"><b>Ny versjon?</b> Last ned og installer på samme måte. Den legges oppå den gamle, og timene dine beholdes.</p></div></div>
+<div id="sporsmal"><h2>Vanlige spørsmål om timeføring</h2>
+<details><summary>Tiden starter ikke når jeg kommer.</summary><p>Automatisk inn og ut krever posisjonstilgang «Alltid». På iPhone: Innstillinger → Zonio → Sted → Alltid, og slå på «Nøyaktig posisjon». På Android: Innstillinger → Apper → Zonio → Tillatelser → Posisjon → «Tillat hele tiden», og slå på «Bruk nøyaktig posisjon». Bruk en radius på minst 100 meter.</p></details>
+<details><summary>Hvordan registrerer jeg tid uten et fast sted?</summary><p>Bruk stoppeklokken i Tidslinjen: trykk «Start ny økt», skriv en tagg og trykk Start.</p></details>
+<details><summary>Hvor ligger dataene mine?</summary><p>Bare på telefonen din. Slå på sikkerhetskopi under tannhjulet → Sikkerhetskopi og velg en mappe, f.eks. i iCloud Drive, så kan du gjenopprette alt på en ny telefon.</p></details>
+<details><summary>Kan jeg få timene ut i et regneark?</summary><p>Ja. Trykk del-ikonet øverst i Tidslinjen (Eksporter CSV). Filen kan åpnes i Numbers, Excel eller Google Regneark.</p></details>
+<details><summary>Hvordan legger jeg inn ferie eller sykdom?</summary><p>Trykk «+» i Tidslinjen og velg «Fraværsdager …».</p></details>
+</div></section>
+</main>
+<footer><div class="inn"><span>© 2026 Hege Lundstad</span><a href="personvern.html">Personvern</a><a href="mailto:zonio.apps@protonmail.com">zonio.apps@protonmail.com</a><a href="en/index.html" hreflang="en" lang="en">English</a></div></footer>
+<script>(function(){var e=document.getElementById("versjon");function v(d){var t=d.navn+" (build "+d.kode+")";if(d.dato){var x=new Date(d.dato);if(!isNaN(x))t+=" · "+x.toLocaleDateString("nb-NO",{day:"numeric",month:"short",year:"numeric"})}if(d.commit)t+=" · "+d.commit;e.textContent=t}fetch("versjon.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(v).catch(function(){return fetch("versjon.txt").then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/Zonio-(.+)-build(\d+)(?:-([0-9a-f]+))?/);if(m)v({navn:m[1],kode:m[2],commit:m[3]})})}).catch(function(){})})()</script>
+</body></html>
